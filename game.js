@@ -86,6 +86,7 @@ function CreateBoard() {
 }
 
 async function RollDice() {
+    rollButtonElement.disabled = true;
     var diceResult = Math.floor(Math.random() * 6) + 1; // Väli: 1-6
     diceBoxElement.textContent = diceResult;
 
@@ -140,7 +141,7 @@ async function getQuestion(targetCategory){
         })
     });
     if (!response.ok){
-        throw new Error("TAPAHTUI VIRHE YRITÄ MYÖHEMMIN UUDELLEEN :( Error: 303 ")
+        throw new Error("TAPAHTUI VIRHE YRITÄ MYÖHEMMIN UUDELLEEN :( Error: 303 Make a wish. ")
     }
     var data = await response.json();
     console.log(data);
@@ -163,12 +164,32 @@ function showQuestion (questionData) {
         answerButton.classList = "answerButton";
         answerButton.innerHTML = answer;
 
-        answerButton.addEventListener("click",CheckAnswer(index, questionData))
+        answerButton.addEventListener("click", function() {CheckAnswer(index, questionData)})
 
         questionAnswersElement.append(answerButton);
     });
 }
 function CheckAnswer(selectedIndex, questionData) {
+    var answerButtons = document.querySelectorAll(".answerButton");
+    answerButtons.forEach((button) =>{
+        button.disabled = true;
+    })
+    if (selectedIndex == questionData.correctAnswer){
+        feedbackElement.innerHTML = "Vastasit oikein"
+        gameState.player.collectedCategories.add(questionData.category);
+
+    }
+    else {
+
+        feedbackElement.innerHTML = "Vastasit väärin"
+
+    }
+    
+    
+
+    feedbackElement.innerHTML = feedbackElement.innerHTML + " " +questionData.explanation;
+    
+    rollButtonElement.disabled = false;
 
 }
 
