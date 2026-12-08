@@ -94,3 +94,34 @@ body {
     right: 0.3rem;
     bottom:0.3rem;
 }
+
+.question-panel{
+    background: rgb(96, 96, 248);
+    padding: 1rem;
+     border-radius: 1rem; 
+}
+
+.question-text{
+    color: #79b3f4;
+    
+}
+
+.answerButton{
+    border-radius: 1rem;
+    border : 0.15rem solid rgb(98, 247, 175);
+    background:rgb(113, 207, 185);
+    padding: 0.5rem;
+    margin-top: 0.2rem;
+}
+
+.question-answers{
+    display: grid;
+}
+.wrong{
+    
+    background:rgb(205, 72, 72)
+}
+
+.correct{
+    background: #58e06a;
+}
